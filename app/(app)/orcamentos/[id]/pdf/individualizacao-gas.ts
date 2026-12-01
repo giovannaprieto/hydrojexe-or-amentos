@@ -179,11 +179,12 @@ export async function gerarPdfIndividualizacaoGas(
     .filter(Boolean)
     .join(" - ");
 
-  const [header, footer, watermark, fotoMedidor] = await Promise.all([
+  const [header, footer, watermark, fotoMedidor, comoFunciona] = await Promise.all([
     assetDataUri("timbre-header.png"),
     assetDataUri("timbre-footer.png"),
     assetDataUri("timbre-watermark.png"),
     assetDataUri("foto-medidor-gas.png"),
+    orc.incluir_tss ? assetDataUri("tss-como-funciona.jpg") : Promise.resolve(undefined),
   ]);
 
   const qtdTss = Math.max(1, Math.trunc(orc.qtd_tss ?? 1));
@@ -224,7 +225,7 @@ export async function gerarPdfIndividualizacaoGas(
         : null,
       valorGerenciamento,
       opcoes,
-      assets: { header, footer, watermark, fotoMedidor },
+      assets: { header, footer, watermark, fotoMedidor, comoFunciona },
     }) as Parameters<typeof renderToBuffer>[0],
   );
 

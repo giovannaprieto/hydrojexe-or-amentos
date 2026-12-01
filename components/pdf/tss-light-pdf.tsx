@@ -1,6 +1,7 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
 import { CORES, paginaBase, Timbre } from "@/components/pdf/timbre";
+import { TssComoFunciona } from "@/components/pdf/tss-como-funciona";
 import {
   textoFormaTss,
   TSS_LIGHT,
@@ -76,6 +77,7 @@ export type TssLightPdfAssets = {
   footer: string;
   watermark: string;
   techem: string;
+  comoFunciona: string;
 };
 
 export type TssLightPdfProps = {
@@ -168,6 +170,8 @@ export function TssLightPdf(props: TssLightPdfProps) {
             <Paragrafos texto={sec.corpo} />
           </Secao>
         ))}
+
+        <TssComoFunciona src={assets.comoFunciona} />
 
         <Secao n={secoes.length + 1} titulo="PRAZO PARA IMPLANTAÇÃO">
           <Paragrafos texto={prazo} />

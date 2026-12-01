@@ -397,6 +397,7 @@ export async function gerarPdfDoOrcamento(
     aRetroRevestimento,
     aRetroCaixaAberta,
     aRetroCaixaFechada,
+    aComoFunciona,
   ] = await Promise.all([
     assetDataUri("timbre-header.png"),
     assetDataUri("timbre-footer.png"),
@@ -408,6 +409,7 @@ export async function gerarPdfDoOrcamento(
     assetDataUri("foto-retrofit-revestimento.jpg"),
     assetDataUri("foto-retrofit-caixa-aberta.jpg"),
     assetDataUri("foto-retrofit-caixa-fechada.jpg"),
+    orc.incluir_tss ? assetDataUri("tss-como-funciona.jpg") : Promise.resolve(undefined),
   ]);
 
   const buffer = await renderToBuffer(
@@ -426,6 +428,7 @@ export async function gerarPdfDoOrcamento(
         fotoIntervencao: aFotoInterv,
         fotoGerenciamento: aFotoGer,
         techem: aTechem,
+        comoFunciona: aComoFunciona,
         retrofitAntesDepois: aRetroAntesDepois,
         retrofitRevestimento: aRetroRevestimento,
         retrofitCaixaAberta: aRetroCaixaAberta,

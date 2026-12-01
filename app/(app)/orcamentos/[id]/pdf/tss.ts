@@ -122,11 +122,12 @@ export async function gerarPdfTssLight(
     .filter(Boolean)
     .join(" - ");
 
-  const [header, footer, watermark, techem] = await Promise.all([
+  const [header, footer, watermark, techem, comoFunciona] = await Promise.all([
     assetDataUri("timbre-header.png"),
     assetDataUri("timbre-footer.png"),
     assetDataUri("timbre-watermark.png"),
     assetDataUri("logo-techem.png"),
+    assetDataUri("tss-como-funciona.jpg"),
   ]);
 
   const buffer = await renderToBuffer(
@@ -141,7 +142,7 @@ export async function gerarPdfTssLight(
       secoes,
       qtdEquipamentos,
       opcoes,
-      assets: { header, footer, watermark, techem },
+      assets: { header, footer, watermark, techem, comoFunciona },
     }) as Parameters<typeof renderToBuffer>[0],
   );
 

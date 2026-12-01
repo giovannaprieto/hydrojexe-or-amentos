@@ -2,6 +2,7 @@
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
 import { CORES, paginaBase, Timbre } from "@/components/pdf/timbre";
+import { TssComoFunciona } from "@/components/pdf/tss-como-funciona";
 import { linhasParagrafo } from "@/lib/pdf-texto";
 
 const C_BAR = CORES.bar;
@@ -127,6 +128,8 @@ export type OrcamentoPdfAssets = {
   fotoIntervencao: string;
   fotoGerenciamento: string;
   techem: string;
+  /** infográfico do TSS — só quando "Incluir TSS" está marcado */
+  comoFunciona?: string;
   /** fotos de obra — só entram quando o prédio NÃO é preparado */
   retrofitAntesDepois: string;
   retrofitRevestimento: string;
@@ -400,6 +403,9 @@ export function OrcamentoPdf(props: OrcamentoPdfProps) {
             style={[s.fotoSecao, { width: 230 }]}
           />
         </Secao>
+        {assets.comoFunciona ? (
+          <TssComoFunciona src={assets.comoFunciona} />
+        ) : null}
         <Secao n={7} titulo="PRAZO PARA IMPLANTAÇÃO">
           <Paragrafos texto={textos.prazo} />
         </Secao>

@@ -2,6 +2,7 @@
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 
 import { CORES, paginaBase, Timbre } from "@/components/pdf/timbre";
+import { TssComoFunciona } from "@/components/pdf/tss-como-funciona";
 import {
   INDIVIDUALIZACAO_GAS,
   textoFormaParcelas,
@@ -98,6 +99,7 @@ export type IndividualizacaoGasPdfAssets = {
   footer: string;
   watermark: string;
   fotoMedidor: string;
+  comoFunciona?: string;
 };
 
 export type IndividualizacaoGasPdfProps = {
@@ -235,6 +237,10 @@ export function IndividualizacaoGasPdf(props: IndividualizacaoGasPdfProps) {
             ) : null}
           </Secao>
         ))}
+
+        {incluirTss && assets.comoFunciona ? (
+          <TssComoFunciona src={assets.comoFunciona} />
+        ) : null}
 
         <Secao n={nUlt + 1} titulo="PRAZO PARA IMPLANTAÇÃO">
           <Paragrafos texto={prazo} />
