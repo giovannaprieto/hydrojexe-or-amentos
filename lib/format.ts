@@ -16,9 +16,27 @@ export function formatDateBR(iso: string | null | undefined): string {
   return `${d}/${m}/${y}`;
 }
 
-/** Data de hoje em ISO local (YYYY-MM-DD). */
+// o servidor (Vercel) roda em UTC; datas e horas são sempre as do Brasil
+const FUSO = "America/Sao_Paulo";
+
+/** Data de hoje no Brasil (YYYY-MM-DD). */
 export function hojeISO(): string {
-  const agora = new Date();
-  const off = agora.getTimezoneOffset() * 60000;
-  return new Date(agora.getTime() - off).toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: FUSO }).format(new Date());
+}
+
+/** Meio-dia de hoje no Brasil, para contas de mês/ano. */
+export function hojeData(): Date {
+  return new Date(`${hojeISO()}T12:00:00`);
+}
+
+/** timestamp ISO -> "30/11/2026, 18:05" no horário do Brasil */
+export function formatDateTimeBR(iso: string): string {
+  return new Date(iso).toLocaleString("pt-BR", {
+    timeZone: FUSO,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }

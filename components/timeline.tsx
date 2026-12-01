@@ -1,3 +1,4 @@
+import { formatDateTimeBR } from "@/lib/format";
 import type { Json } from "@/types/database";
 
 export type LinhaTimeline = {
@@ -23,16 +24,6 @@ const COR: Record<string, string> = {
   excluir: "bg-red-500",
   snapshot: "bg-navy-700",
 };
-
-function quandoFmt(iso: string): string {
-  return new Date(iso).toLocaleString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 
 function temValor(v: Json | undefined): boolean {
   return v != null && v !== "";
@@ -81,7 +72,7 @@ export function Timeline({
                     {l.titulo}
                   </span>
                   <span className="text-xs text-ink-400">
-                    {quandoFmt(l.quando)} · {l.autor ?? "—"}
+                    {formatDateTimeBR(l.quando)} · {l.autor ?? "—"}
                   </span>
                 </div>
                 {detalhe ? (

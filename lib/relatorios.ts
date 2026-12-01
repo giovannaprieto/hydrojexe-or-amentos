@@ -1,3 +1,4 @@
+import { hojeData } from "@/lib/format";
 import { rotuloTipoProposta } from "@/lib/orcamento-tipos";
 
 export type OrcamentoRelatorio = {
@@ -48,7 +49,7 @@ const MESES_ABREV = [
 function seriePorMes(
   linhas: OrcamentoRelatorio[],
 ): { rotulo: string; criados: number; aprovados: number }[] {
-  const hoje = new Date();
+  const hoje = hojeData();
   hoje.setDate(1);
   const meses: { chave: string; rotulo: string }[] = [];
   for (let i = 5; i >= 0; i--) {

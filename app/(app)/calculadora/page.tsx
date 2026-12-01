@@ -1,6 +1,7 @@
 import { CalculadoraForm } from "@/components/calculadora-form";
 import { PageHeader } from "@/components/ui-layout";
 import { requireUsuario } from "@/lib/auth";
+import { hojeISO } from "@/lib/format";
 import { precosVigentesPorForma } from "@/lib/orcamento-precos";
 import { createClient } from "@/lib/supabase/server";
 
@@ -9,7 +10,7 @@ export const metadata = { title: "Calculadora · Hydrojexe" };
 export default async function CalculadoraPage() {
   await requireUsuario();
   const supabase = await createClient();
-  const hoje = new Date().toISOString().slice(0, 10);
+  const hoje = hojeISO();
 
   const [{ data: itens }, { data: formasRaw }] = await Promise.all([
     supabase

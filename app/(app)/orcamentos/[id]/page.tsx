@@ -33,7 +33,7 @@ import {
 } from "@/lib/formas-pagamento";
 import { MODELOS_GESTAO, isGestaoMensal } from "@/lib/modelos-proposta";
 import { rotuloTipoProposta } from "@/lib/orcamento-tipos";
-import { formatBRL, formatDateBR } from "@/lib/format";
+import { formatBRL, formatDateBR, formatDateTimeBR } from "@/lib/format";
 import {
   precosCongeladosPorForma,
   precosVigentesPorForma,
@@ -567,13 +567,7 @@ export default async function OrcamentoPage({
                 {(snapshots ?? []).map((s) => (
                   <tr key={s.id}>
                     <td className="text-ink-600">
-                      {new Date(s.criado_em).toLocaleString("pt-BR", {
-                        day: "2-digit",
-                        month: "2-digit",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                      {formatDateTimeBR(s.criado_em)}
                     </td>
                     <td>
                       <StatusBadge status={s.status} />

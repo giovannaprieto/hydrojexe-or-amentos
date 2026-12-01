@@ -12,7 +12,7 @@ import {
   type TomBadge,
 } from "@/components/ui-layout";
 import { requireUsuario } from "@/lib/auth";
-import { formatBRL, formatDateBR } from "@/lib/format";
+import { formatBRL, formatDateBR, hojeData } from "@/lib/format";
 import { TOM_STATUS_OBRA, rotuloStatusObra } from "@/lib/obras";
 import { createClient } from "@/lib/supabase/server";
 
@@ -56,7 +56,7 @@ function aguardandoResposta<
 function assembleiasSemAprovacao<
   T extends { id: string; nome: string; data_assembleia: string | null },
 >(condominios: T[], idsComAprovado: Set<string>): (T & { dias: number })[] {
-  const hoje = new Date();
+  const hoje = hojeData();
   hoje.setHours(0, 0, 0, 0);
   return condominios
     .filter((c) => c.data_assembleia && !idsComAprovado.has(c.id))
@@ -93,7 +93,7 @@ const PERIODOS: { valor: Periodo; rotulo: string }[] = [
 
 /** início (inclusive) do período selecionado, no formato YYYY-MM-DD */
 function inicioPeriodo(periodo: Periodo): string {
-  const hoje = new Date();
+  const hoje = hojeData();
   const d =
     periodo === "ano"
       ? new Date(hoje.getFullYear(), 0, 1)
@@ -104,7 +104,7 @@ function inicioPeriodo(periodo: Periodo): string {
 }
 
 function rotuloPeriodo(periodo: Periodo, mesAtual: string): string {
-  if (periodo === "ano") return String(new Date().getFullYear());
+  if (periodo === "ano") return String(hojeData().getFullYear());
   if (periodo === "trimestre") return "últimos 3 meses";
   return mesAtual;
 }
@@ -112,7 +112,7 @@ function rotuloPeriodo(periodo: Periodo, mesAtual: string): string {
 /** rótulos dos últimos 6 meses (YYYY-MM) até o mês atual */
 function ultimosSeisMeses(): { chave: string; rotulo: string }[] {
   const out: { chave: string; rotulo: string }[] = [];
-  const d = new Date();
+  const d = hojeData();
   d.setDate(1);
   for (let i = 5; i >= 0; i--) {
     const m = new Date(d.getFullYear(), d.getMonth() - i, 1);
@@ -225,7 +225,7 @@ export default async function DashboardPage({
     );
   const aprovadosMes = contaPorMes((s) => s === "aprovado");
 
-  const mesAtual = MESES[new Date().getMonth()];
+  const mesAtual = MESES[hojeData().getMonth()];
   const rotuloAtual = rotuloPeriodo(periodo, mesAtual);
 
   // Materiais das obras em andamento (para o custo acumulado) ---------------
